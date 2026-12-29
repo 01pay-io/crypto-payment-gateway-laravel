@@ -1,0 +1,26 @@
+{
+    "name": "01pay/laravel",
+    "description": "01Pay crypto payments for Laravel: checkouts, a ready webhook route and events for paid orders.",
+    "type": "library",
+    "version": "1.6.0",
+    "license": "MIT",
+    "homepage": "https://01pay.io",
+    "require": {
+        "php": ">=8.1",
+        "ext-curl": "*",
+        "ext-json": "*",
+        "illuminate/support": "^10.0|^11.0|^12.0|^13.0",
+        "illuminate/routing": "^10.0|^11.0|^12.0|^13.0"
+    },
+    "replace": { "01pay/sdk": "*" },
+    "autoload": {
+        "psr-4": { "OnePay\\Laravel\\": "src/" },
+        "files": ["lib/OnePay.php"]
+    },
+    "extra": {
+        "laravel": {
+            "providers": ["OnePay\\Laravel\\OnePayServiceProvider"],
+            "aliases": { "OnePay": "OnePay\\Laravel\\OnePay" }
+        }
+    }
+}
