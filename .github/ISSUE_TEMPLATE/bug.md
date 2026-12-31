@@ -3,7 +3,7 @@ name: Bug
 about: Something does not work
 ---
 
-**Versions** (Laravel, operating system, this package: 1.6.0)
+**Versions** (Laravel, operating system, this package: 1.6.1)
 
 **What happens, and what you expected**
 
