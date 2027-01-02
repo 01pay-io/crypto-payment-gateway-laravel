@@ -64,6 +64,19 @@ If your code throws an exception, 01Pay sends the notice again, so check that th
 
 With several servers use a shared cache (redis or database), so that a notice is handled once. To change the address or the cache store run `php artisan vendor:publish --tag=onepay-config`.
 
+## Prices in another currency
+
+If your prices are not in dollars, send them as they are. 01Pay converts the price at the current rate when the order is opened, and the buyer sees your price and the exact amount in the coin.
+
+```php
+$checkout = OnePay::createCheckout(['order_id' => (string) $order->id, 'price_amount' => $order->total, 'price_currency' => 'CZK']);
+
+// in the OrderPaid listener
+$paid->covers($order->total, 'CZK')
+```
+
+`OnePay::currencies()` lists the currencies available now.
+
 ## Test without money
 
 Create a test key (`01p_test_…`) in the [dashboard](https://app.01pay.io), under **API keys**. It comes with its own webhook secret. Create a payment as usual, then finish it with one request, or with a button on the payment page:
@@ -84,6 +97,7 @@ You get the same signed webhook as for a real payment. Before you launch, replac
 | Read a checkout | `OnePay::getCheckout()` | `GET /v1/checkouts/:id` |
 | Pick a coin on your own page | `OnePay::pickCoin()` | `POST /v1/checkouts/:id/coin` |
 | Coins, networks and minimums | `OnePay::coins()` | `GET /v1/coins` |
+| Currencies a price may be in | `OnePay::currencies()` | `GET /v1/currencies` |
 | Invoice in a chosen coin (H2H) | `OnePay::createInvoice()` | `POST /v1/invoices` |
 | Read an invoice | `OnePay::getInvoice()` | `GET /v1/invoices/:id` |
 | Find invoices | `OnePay::listInvoices()` | `GET /v1/invoices` |

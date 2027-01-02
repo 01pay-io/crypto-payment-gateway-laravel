@@ -8,6 +8,7 @@ use OnePay\Client;
 
 /**
  * @method static array coins()
+ * @method static array currencies()
  * @method static array createCheckout(array $params)
  * @method static array getCheckout(string $id)
  * @method static array pickCoin(string $checkoutId, string $network, string $coin)
